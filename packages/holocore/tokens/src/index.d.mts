@@ -9,6 +9,15 @@ export interface Brand {
   readonly shadow: Readonly<Record<string, string>>;
   readonly text: readonly (readonly [string, string])[];
   readonly display: readonly (readonly [string, string])[];
+  /** Durations in ms, ascending from instant (0); all 0ms in CSS under reduced motion. */
+  readonly motion: Readonly<{ instant: number; fast: number; base: number; slow: number }>;
+  readonly ease: Readonly<{ standard: string; emphasis: string }>;
+  /** Minimum touch target in px. */
+  readonly target: Readonly<{ min: number }>;
+  /** Overlay behind a dialog or sheet, so the focus is staged. */
+  readonly scrim: string;
+  /** Response budget in ms: past it, show a loading state or update optimistically. */
+  readonly budget: Readonly<{ response: number }>;
 }
 export declare const TOKENS: Readonly<Record<BrandName, Brand>>;
 export declare function brand(name: BrandName): Brand;

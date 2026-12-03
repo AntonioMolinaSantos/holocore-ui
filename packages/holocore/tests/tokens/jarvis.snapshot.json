@@ -127,5 +127,22 @@
       "acc",
       "surface-1"
     ]
-  ]
+  ],
+  "motion": {
+    "instant": 0,
+    "fast": 120,
+    "base": 200,
+    "slow": 320
+  },
+  "ease": {
+    "standard": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+    "emphasis": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+  },
+  "target": {
+    "min": 44
+  },
+  "budget": {
+    "response": 400
+  },
+  "scrim": "rgba(3, 11, 20, .72)"
 }
