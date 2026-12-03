@@ -53,4 +53,18 @@ import "holocore-ui/tokens/antonio-molina.css"; // or jarvis.css, tokens.css
 `brand(name)` throws on an unknown name; `contrast(a, b)` is the WCAG 2.2 ratio
 of two hex colours. Tokens only: no mark, wordmark or favicon.
 
+### UI/UX rules in the tokens
+
+Every brand also carries the values its interface rules need, tested so they
+cannot drift:
+
+| Token | CSS | The rule it serves |
+| --- | --- | --- |
+| `motion` | `--motion-instant`, `-fast`, `-base`, `-slow` (0, 120, 200, 320 ms) | The more often a thing is used, the less it animates: daily actions take `instant` or `fast`, rare ones `base` or `slow`. Motion explains a change (a confirmation, an element growing into its detail), never decorates. |
+| `ease` | `--ease-standard`, `--ease-emphasis` | `standard` for state changes; `emphasis`, a short overshoot, for a confirmation pulse on the element acted on. |
+| reduced motion | every `--motion-*` is `0ms` under `prefers-reduced-motion: reduce` | Reduced motion is respected without any component remembering it. |
+| `budget.response` | `--budget-response` (400 ms) | The Doherty threshold. Anything that can take longer shows a loading state, or updates on screen before the server answers. Every motion step stays under it. |
+| `target.min` | `--target-min` (44 px) | Touch targets of at least 44 by 44 px; the primary action sits next to what it acts on. |
+| `scrim` | `--scrim` | Stage the focus: behind a dialog or sheet, the rest of the screen steps back. |
+
 MIT licence.

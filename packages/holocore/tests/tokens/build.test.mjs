@@ -42,6 +42,29 @@ test("weights are emitted as named custom properties, per role", () => {
   expect(renderCss("jarvis", ":root")).toContain("--weight-mono-medium: 500;");
 });
 
+test("motion, easing, target, scrim and the response budget are emitted", () => {
+  const css = renderCss("antonio-molina", ":root");
+  expect(css).toContain("--motion-instant: 0ms;");
+  expect(css).toContain("--motion-fast: 120ms;");
+  expect(css).toContain("--ease-standard: cubic-bezier(");
+  expect(css).toContain("--target-min: 44px;");
+  expect(css).toContain("--scrim: rgba(");
+  expect(css).toContain("--budget-response: 400ms;");
+});
+
+// Rule R6 and motion guideline M4: reduced motion is the token's job, so no
+// component has to remember it.
+test("under reduced motion every non-zero duration becomes 0ms, per brand selector", () => {
+  for (const [name, b] of Object.entries(TOKENS)) {
+    for (const sel of [":root", `[data-brand="${name}"]`]) {
+      const block = renderCss(name, sel).split("@media (prefers-reduced-motion: reduce) {")[1];
+      expect(block, `${name} ${sel}`).toBeDefined();
+      expect(block).toContain(`${sel} {`);
+      for (const k of Object.keys(b.motion)) expect(block).toContain(`--motion-${k}: 0ms;`);
+    }
+  }
+});
+
 test("every weight of every brand is emitted, and nothing else under --weight-", () => {
   for (const [name, b] of Object.entries(TOKENS)) {
     const emitted = [...renderCss(name, ":root").matchAll(/--weight-([a-z]+)-[a-z]+: (\d+);/g)].map((m) => `${m[1]}:${m[2]}`).sort();
