@@ -16,9 +16,10 @@ function freeze(o) {
 // the 400 ms Doherty threshold. The CSS sets every duration to 0ms under
 // prefers-reduced-motion.
 const MOTION = { instant: 0, fast: 120, base: 200, slow: 320 };
-// standard: state changes. emphasis: a short overshoot that settles, for a
-// confirmation pulse or an element growing into its detail.
-const EASE = { standard: "cubic-bezier(0.2, 0, 0, 1)", emphasis: "cubic-bezier(0.34, 1.56, 0.64, 1)" };
+// standard: state changes, the curve the console has used since 25 Sept 2026.
+// emphasis: a short overshoot that settles, for a confirmation pulse or an
+// element growing into its detail.
+const EASE = { standard: "cubic-bezier(0.2, 0.8, 0.2, 1)", emphasis: "cubic-bezier(0.34, 1.56, 0.64, 1)" };
 const TARGET = { min: 44 };
 const BUDGET = { response: 400 };
 
