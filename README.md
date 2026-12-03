@@ -150,6 +150,11 @@ npm run dev -w lab       # the lab at http://localhost:5173
 The lab's production build needs `apps/lab/public/sample.mp3`; without it the
 dev server shows the sample button disabled.
 
+To release, bump the version in `packages/holocore/package.json` and merge it
+to `main`: the publish workflow runs the package's checks, publishes that
+version to npm and tags it. A prerelease publishes from `dev` by pushing its
+tag, such as `v0.3.0-rc.1`.
+
 ## Measuring
 
 ```bash
