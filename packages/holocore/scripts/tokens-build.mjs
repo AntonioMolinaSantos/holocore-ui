@@ -24,7 +24,15 @@ export function renderCss(name, selector) {
   b.space.forEach((v) => lines.push(`--s-${v / 4}: ${v}px;`));
   for (const [k, v] of Object.entries(b.radius)) lines.push(`--r-${k}: ${v}px;`);
   for (const [k, v] of Object.entries(b.shadow)) lines.push(`--shadow-${k}: ${v};`);
-  return `${selector} {\n${lines.map((l) => `  ${l}`).join("\n")}\n}\n`;
+  for (const [k, v] of Object.entries(b.motion)) lines.push(`--motion-${k}: ${v}ms;`);
+  for (const [k, v] of Object.entries(b.ease)) lines.push(`--ease-${k}: ${v};`);
+  lines.push(`--target-min: ${b.target.min}px;`);
+  lines.push(`--scrim: ${b.scrim};`);
+  lines.push(`--budget-response: ${b.budget.response}ms;`);
+  const block = (sel, ls, pad) => `${pad}${sel} {\n${ls.map((l) => `${pad}  ${l}`).join("\n")}\n${pad}}\n`;
+  // Reduced motion is the tokens' job, so no component has to remember it.
+  const still = Object.keys(b.motion).map((k) => `--motion-${k}: 0ms;`);
+  return block(selector, lines, "") + `@media (prefers-reduced-motion: reduce) {\n${block(selector, still, "  ")}}\n`;
 }
 
 export function renderAll() {
