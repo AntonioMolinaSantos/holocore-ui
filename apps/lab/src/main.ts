@@ -6,12 +6,15 @@ import { createOrb } from "./orb";
 import { mountFpsMeter, wantsFps } from "./fps";
 import { bindHoldToTalk, type VoiceState } from "./voice";
 import { SAMPLE_PRESENT, SAMPLE_SRC, createSamplePlayer } from "./sample";
+import { startAnalytics } from "./analytics";
 
 function byId<T extends HTMLElement>(id: string): T {
   const el = document.getElementById(id);
   if (!el) throw new Error(`lab: #${id} is missing from index.html`);
   return el as T;
 }
+
+startAnalytics(import.meta.env);
 
 const orbEl = byId<HTMLDivElement>("orb");
 const caption = byId<HTMLParagraphElement>("caption");
