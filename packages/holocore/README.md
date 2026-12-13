@@ -79,6 +79,7 @@ paper, emitted as `--print-*`:
 | `print.measure` | `--print-measure` (138 mm), `--print-measure-colophon` (118 mm) | Lines of 45 to 80 characters, never past 90. |
 | `print.leading` | `--print-leading-title`, `-body`, `-table` | Tight titles, open body text. |
 | `print.line` | `--print-line-hair`, `-rule`, `-strong`, `-band` (px) | Four line weights, from a table cell rule to a panel band. |
+| `print.radius` | `--print-radius` (3 px) | The corner of a filled block on paper (a panel, a closing band); never more. |
 | `print.page` | `--print-margin-top`, `-side`, `-bottom` (mm) | A4, margins 15, 14 and 16 mm; `@page` cannot read custom properties, so a stylesheet copies them there. |
 
 Paper adds four colours (`rule-strong`, `tint-navy`, `tint-orange`,

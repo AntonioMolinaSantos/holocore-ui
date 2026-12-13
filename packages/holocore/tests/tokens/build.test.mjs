@@ -79,6 +79,7 @@ test("a brand that prints emits --print-* with its units", () => {
   expect(css).toContain("--print-floor-sentence: 8pt;");
   expect(css).toContain("--print-measure: 138mm;");
   expect(css).toContain("--print-line-band: 3px;");
+  expect(css).toContain("--print-radius: 3px;");
   expect(css).toContain("--print-margin-bottom: 16mm;");
   expect(css).toContain("--font-mono: 'JetBrains Mono', 'Menlo', 'Consolas', monospace;");
   expect(css).toContain("--tint-navy: #EDF0F4;");

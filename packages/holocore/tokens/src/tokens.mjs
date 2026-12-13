@@ -62,6 +62,8 @@ export const TOKENS = freeze({
       measure: { min: 45, target: 80, max: 90, prose: 138, colophon: 118 },
       // In px, as the stylesheet draws them: cell rule, rule, table head, panel band.
       line: { hair: 0.75, rule: 1, strong: 1.5, band: 3 },
+      // Corner of a filled block on paper (panel, closing band), in px; never more.
+      radius: 3,
       page: { size: "A4", margin: { top: 15, side: 14, bottom: 16 } },
     },
   },
