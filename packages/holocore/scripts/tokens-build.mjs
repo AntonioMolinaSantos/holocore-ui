@@ -23,6 +23,7 @@ function printLines(p) {
   for (const [k, v] of Object.entries(p.leading)) out.push(`--print-leading-${k}: ${v};`);
   out.push(`--print-measure: ${p.measure.prose}mm;`, `--print-measure-colophon: ${p.measure.colophon}mm;`);
   for (const [k, v] of Object.entries(p.line)) out.push(`--print-line-${k}: ${v}px;`);
+  out.push(`--print-radius: ${p.radius}px;`);
   const m = p.page.margin;
   out.push(`--print-margin-top: ${m.top}mm;`, `--print-margin-side: ${m.side}mm;`, `--print-margin-bottom: ${m.bottom}mm;`);
   return out;
