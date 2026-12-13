@@ -15,8 +15,13 @@
   --disabled: #C9CFD8;
   --field-border: #CDD3DB;
   --placeholder: #7A8390;
+  --rule-strong: #C9CFD8;
+  --tint-navy: #EDF0F4;
+  --tint-orange: #FBEDE6;
+  --navy-deep: #0F1D2F;
   --font-display: 'Bricolage Grotesque', 'Inter', 'Noto Sans Thai', 'Segoe UI', sans-serif;
   --font-body: 'Inter', 'Noto Sans Thai', 'Segoe UI', 'Helvetica Neue', 'Arial', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Menlo', 'Consolas', monospace;
   --weight-display-semibold: 600;
   --weight-display-bold: 700;
   --weight-display-extrabold: 800;
@@ -24,6 +29,8 @@
   --weight-body-medium: 500;
   --weight-body-semibold: 600;
   --weight-body-bold: 700;
+  --weight-mono-medium: 500;
+  --weight-mono-semibold: 600;
   --size-name: 84px;
   --size-name-mid: 68px;
   --size-name-phone: 52px;
@@ -61,6 +68,31 @@
   --target-min: 44px;
   --scrim: rgba(22, 40, 63, .48);
   --budget-response: 400ms;
+  --print-size-title: 25.5pt;
+  --print-size-subtitle: 12pt;
+  --print-size-h2: 12.75pt;
+  --print-size-h3: 11pt;
+  --print-size-body: 9.4pt;
+  --print-size-small: 8pt;
+  --print-size-label: 7.5pt;
+  --print-size-header: 8pt;
+  --print-size-signature: 8.5pt;
+  --print-size-closing: 12pt;
+  --print-floor-any: 7pt;
+  --print-floor-sentence: 8pt;
+  --print-floor-display: 12pt;
+  --print-leading-title: 1;
+  --print-leading-body: 1.5;
+  --print-leading-table: 1.4;
+  --print-measure: 138mm;
+  --print-measure-colophon: 118mm;
+  --print-line-hair: 0.75px;
+  --print-line-rule: 1px;
+  --print-line-strong: 1.5px;
+  --print-line-band: 3px;
+  --print-margin-top: 15mm;
+  --print-margin-side: 14mm;
+  --print-margin-bottom: 16mm;
 }
 @media (prefers-reduced-motion: reduce) {
   :root {
