@@ -1,4 +1,17 @@
 export type BrandName = "antonio-molina" | "jarvis";
+/** Documents on paper. Sizes in pt, measure widths and page margins in mm, lines in px. */
+export interface Print {
+  readonly size: Readonly<Record<string, number>>;
+  /** Keys of size set in the display face; each at floor.display or more. */
+  readonly display: readonly string[];
+  /** any: nothing smaller; sentence: no sentence smaller; display: the display face never smaller. */
+  readonly floor: Readonly<{ any: number; sentence: number; display: number }>;
+  readonly leading: Readonly<Record<string, number>>;
+  /** min, target, max in characters per line; prose and colophon widths in mm. */
+  readonly measure: Readonly<{ min: number; target: number; max: number; prose: number; colophon: number }>;
+  readonly line: Readonly<Record<string, number>>;
+  readonly page: Readonly<{ size: "A4"; margin: Readonly<{ top: number; side: number; bottom: number }> }>;
+}
 export interface Brand {
   readonly color: Readonly<Record<string, string>>;
   readonly font: Readonly<Record<string, readonly string[]>>;
@@ -18,6 +31,8 @@ export interface Brand {
   readonly scrim: string;
   /** Response budget in ms: past it, show a loading state or update optimistically. */
   readonly budget: Readonly<{ response: number }>;
+  /** Print values, for brands that print (antonio-molina). */
+  readonly print?: Print;
 }
 export declare const TOKENS: Readonly<Record<BrandName, Brand>>;
 export declare function brand(name: BrandName): Brand;

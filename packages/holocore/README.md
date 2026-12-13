@@ -67,4 +67,23 @@ cannot drift:
 | `target.min` | `--target-min` (44 px) | Touch targets of at least 44 by 44 px; the primary action sits next to what it acts on. |
 | `scrim` | `--scrim` | Stage the focus: behind a dialog or sheet, the rest of the screen steps back. |
 
+### Print
+
+The Antonio Molina brand also carries `print`, the values of a document on
+paper, emitted as `--print-*`:
+
+| Token | CSS | The rule it serves |
+| --- | --- | --- |
+| `print.size` | `--print-size-*` (pt): title 25.5, subtitle 12, h2 12.75, h3 11, body 9.4, small 8, label 7.5, header 8, signature 8.5, closing 12 | One scale for every document. Tables, colophon, contents and the running header and footer take `small` or `header`. |
+| `print.floor` | `--print-floor-any` (7 pt), `-sentence` (8 pt), `-display` (12 pt) | Nothing under 7 pt, no sentence under 8 pt, the display face never under 12 pt (`print.display` lists the sizes set in it). |
+| `print.measure` | `--print-measure` (138 mm), `--print-measure-colophon` (118 mm) | Lines of 45 to 80 characters, never past 90. |
+| `print.leading` | `--print-leading-title`, `-body`, `-table` | Tight titles, open body text. |
+| `print.line` | `--print-line-hair`, `-rule`, `-strong`, `-band` (px) | Four line weights, from a table cell rule to a panel band. |
+| `print.page` | `--print-margin-top`, `-side`, `-bottom` (mm) | A4, margins 15, 14 and 16 mm; `@page` cannot read custom properties, so a stylesheet copies them there. |
+
+Paper adds four colours (`rule-strong`, `tint-navy`, `tint-orange`,
+`navy-deep`) and a mono face for IDs and file names (`--font-mono`, JetBrains
+Mono), with every text pair on white, the tints and `navy-deep` listed and
+tested at 4.5:1.
+
 MIT licence.

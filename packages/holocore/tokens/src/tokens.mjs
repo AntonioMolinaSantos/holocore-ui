@@ -1,6 +1,7 @@
 // The one source of the brand values. css/*.css is generated from it
 // (scripts/build.mjs), and every consumer reads it or that CSS.
-// antonio-molina: the advisory brand, approved 25 Sept 2026.
+// antonio-molina: the advisory brand, approved 25 Sept 2026; its print block,
+// the corrected mix, decided 13 Dec 2026 for every document.
 // jarvis: approved 25 Sept 2026. The snapshot in tests/jarvis.snapshot.json
 // fails any change to it that does not update the snapshot too.
 // Tokens only: no mark, wordmark or favicon (the package is public).
@@ -30,20 +31,39 @@ export const TOKENS = freeze({
       page: "#FCFCFD", surface: "#F3F4F7", rule: "#E6E8EC", white: "#FFFFFF",
       "on-navy": "#E8EEF6", "on-navy-muted": "#B7C3D3", "on-navy-accent": "#F0A276",
       disabled: "#C9CFD8", "field-border": "#CDD3DB", placeholder: "#7A8390",
+      "rule-strong": "#C9CFD8", "tint-navy": "#EDF0F4", "tint-orange": "#FBEDE6", "navy-deep": "#0F1D2F",
     },
     font: {
       display: ["Bricolage Grotesque", "Inter", "Noto Sans Thai", "Segoe UI", "sans-serif"],
       body: ["Inter", "Noto Sans Thai", "Segoe UI", "Helvetica Neue", "Arial", "sans-serif"],
+      mono: ["JetBrains Mono", "Menlo", "Consolas", "monospace"],
     },
-    weight: { display: [600, 700, 800], body: [400, 500, 600, 700] },
+    weight: { display: [600, 700, 800], body: [400, 500, 600, 700], mono: [500, 600] },
     size: { name: 84, "name-mid": 68, "name-phone": 52, h2: 40, "h2-phone": 32, headline: 30, h3: 21, lead: 20, body: 17, "body-phone": 16, small: 15, xsmall: 14, label: 13 },
     space: [4, 8, 12, 16, 24, 32, 48, 64, 96],
     radius: { sm: 8, md: 10, lg: 16, pill: 999 },
     shadow: { card: "0 1px 2px rgba(22,40,63,.04), 0 12px 32px rgba(22,40,63,.07)", focus: "0 0 0 3px #FFFFFF, 0 0 0 5px #16283F" },
-    text: [["navy", "page"], ["ink", "page"], ["muted", "page"], ["muted", "surface"], ["orange-text", "page"], ["orange-text", "surface"], ["on-navy", "navy"], ["on-navy-muted", "navy"], ["on-navy-accent", "navy"]],
+    text: [["navy", "page"], ["ink", "page"], ["muted", "page"], ["muted", "surface"], ["orange-text", "page"], ["orange-text", "surface"], ["on-navy", "navy"], ["on-navy-muted", "navy"], ["on-navy-accent", "navy"],
+      // On paper: white pages, the tinted conclusion panel, the closing band.
+      ["navy", "white"], ["ink", "white"], ["muted", "white"], ["orange-text", "white"],
+      ["ink", "tint-navy"], ["muted", "tint-navy"], ["orange-text", "tint-navy"], ["navy", "tint-orange"], ["orange-text", "tint-orange"],
+      ["on-navy", "navy-deep"], ["on-navy-muted", "navy-deep"]],
     display: [["orange", "page"], ["orange", "white"]],
     motion: MOTION, ease: EASE, target: TARGET, budget: BUDGET,
     scrim: "rgba(22, 40, 63, .48)",
+    // Documents on paper (README, "Print"). size in pt; display lists the
+    // sizes set in the display face, which never goes under floor.display.
+    print: {
+      size: { title: 25.5, subtitle: 12, h2: 12.75, h3: 11, body: 9.4, small: 8, label: 7.5, header: 8, signature: 8.5, closing: 12 },
+      display: ["title", "subtitle", "h2", "closing"],
+      floor: { any: 7, sentence: 8, display: 12 },
+      leading: { title: 1, body: 1.5, table: 1.4 },
+      // Characters per line: aim for 45 to 80, never past 90. Widths in mm.
+      measure: { min: 45, target: 80, max: 90, prose: 138, colophon: 118 },
+      // In px, as the stylesheet draws them: cell rule, rule, table head, panel band.
+      line: { hair: 0.75, rule: 1, strong: 1.5, band: 3 },
+      page: { size: "A4", margin: { top: 15, side: 14, bottom: 16 } },
+    },
   },
   jarvis: {
     color: {
