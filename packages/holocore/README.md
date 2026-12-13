@@ -76,7 +76,7 @@ paper, emitted as `--print-*`:
 | --- | --- | --- |
 | `print.size` | `--print-size-*` (pt): title 25.5, subtitle 12, h2 12.75, h3 11, body 9.4, small 8, label 7.5, header 8, signature 8.5, closing 12 | One scale for every document. Tables, colophon, contents and the running header and footer take `small` or `header`. |
 | `print.floor` | `--print-floor-any` (7 pt), `-sentence` (8 pt), `-display` (12 pt) | Nothing under 7 pt, no sentence under 8 pt, the display face never under 12 pt (`print.display` lists the sizes set in it). |
-| `print.measure` | `--print-measure` (138 mm), `--print-measure-colophon` (118 mm) | Lines of 45 to 80 characters, never past 90. |
+| `print.measure` | `--print-measure` (131 mm), `--print-measure-colophon` (112 mm) | Lines of 45 to 80 characters, never past 90. |
 | `print.leading` | `--print-leading-title`, `-body`, `-table` | Tight titles, open body text. |
 | `print.line` | `--print-line-hair`, `-rule`, `-strong`, `-band` (px) | Four line weights, from a table cell rule to a panel band. |
 | `print.radius` | `--print-radius` (3 px) | The corner of a filled block on paper (a panel, a closing band); never more. |

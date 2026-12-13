@@ -77,7 +77,7 @@ test("a brand that prints emits --print-* with its units", () => {
   const css = renderCss("antonio-molina", ":root");
   expect(css).toContain("--print-size-body: 9.4pt;");
   expect(css).toContain("--print-floor-sentence: 8pt;");
-  expect(css).toContain("--print-measure: 138mm;");
+  expect(css).toContain("--print-measure: 131mm;");
   expect(css).toContain("--print-line-band: 3px;");
   expect(css).toContain("--print-radius: 3px;");
   expect(css).toContain("--print-margin-bottom: 16mm;");

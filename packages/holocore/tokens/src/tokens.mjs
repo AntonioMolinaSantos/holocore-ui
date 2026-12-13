@@ -58,8 +58,9 @@ export const TOKENS = freeze({
       display: ["title", "subtitle", "h2", "closing"],
       floor: { any: 7, sentence: 8, display: 12 },
       leading: { title: 1, body: 1.5, table: 1.4 },
-      // Characters per line: aim for 45 to 80, never past 90. Widths in mm.
-      measure: { min: 45, target: 80, max: 90, prose: 138, colophon: 118 },
+      // Characters per line: aim for 45 to 80, never past 90. Widths in mm, set so a dense
+      // line (narrow letters, few spaces) still holds 90: 118 mm let one run to 91.
+      measure: { min: 45, target: 80, max: 90, prose: 131, colophon: 112 },
       // In px, as the stylesheet draws them: cell rule, rule, table head, panel band.
       line: { hair: 0.75, rule: 1, strong: 1.5, band: 3 },
       // Corner of a filled block on paper (panel, closing band), in px; never more.
