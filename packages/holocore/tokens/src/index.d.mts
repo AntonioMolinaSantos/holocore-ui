@@ -10,6 +10,8 @@ export interface Print {
   /** min, target, max in characters per line; prose and colophon widths in mm. */
   readonly measure: Readonly<{ min: number; target: number; max: number; prose: number; colophon: number }>;
   readonly line: Readonly<Record<string, number>>;
+  /** Corner of a filled block on paper, in px. */
+  readonly radius: number;
   readonly page: Readonly<{ size: "A4"; margin: Readonly<{ top: number; side: number; bottom: number }> }>;
 }
 export interface Brand {

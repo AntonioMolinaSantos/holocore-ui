@@ -104,6 +104,10 @@ describe("print, Antonio Molina", () => {
     expect(p.page).toEqual({ size: "A4", margin: { top: 15, side: 14, bottom: 16 } });
   });
 
+  test("a filled block on paper has a 3 px corner at most", () => {
+    expect(p.radius).toBe(3);
+  });
+
   test("line weights ascend", () => {
     const w = Object.values(p.line);
     expect([...w].sort((x, y) => x - y)).toEqual(w);

@@ -84,12 +84,13 @@
   --print-leading-title: 1;
   --print-leading-body: 1.5;
   --print-leading-table: 1.4;
-  --print-measure: 138mm;
-  --print-measure-colophon: 118mm;
+  --print-measure: 131mm;
+  --print-measure-colophon: 112mm;
   --print-line-hair: 0.75px;
   --print-line-rule: 1px;
   --print-line-strong: 1.5px;
   --print-line-band: 3px;
+  --print-radius: 3px;
   --print-margin-top: 15mm;
   --print-margin-side: 14mm;
   --print-margin-bottom: 16mm;
