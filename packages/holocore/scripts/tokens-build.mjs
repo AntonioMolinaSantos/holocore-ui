@@ -14,6 +14,20 @@ const weightName = (w) => {
 };
 const family = (f) => (["serif", "sans-serif", "monospace", "system-ui", "ui-monospace"].includes(f) ? f : `'${f}'`);
 
+// A brand that prints gets --print-*: sizes in pt, widths and margins in mm,
+// lines in px, leading unitless.
+function printLines(p) {
+  const out = [];
+  for (const [k, v] of Object.entries(p.size)) out.push(`--print-size-${k}: ${v}pt;`);
+  for (const [k, v] of Object.entries(p.floor)) out.push(`--print-floor-${k}: ${v}pt;`);
+  for (const [k, v] of Object.entries(p.leading)) out.push(`--print-leading-${k}: ${v};`);
+  out.push(`--print-measure: ${p.measure.prose}mm;`, `--print-measure-colophon: ${p.measure.colophon}mm;`);
+  for (const [k, v] of Object.entries(p.line)) out.push(`--print-line-${k}: ${v}px;`);
+  const m = p.page.margin;
+  out.push(`--print-margin-top: ${m.top}mm;`, `--print-margin-side: ${m.side}mm;`, `--print-margin-bottom: ${m.bottom}mm;`);
+  return out;
+}
+
 export function renderCss(name, selector) {
   const b = TOKENS[name];
   const lines = [];
@@ -29,6 +43,7 @@ export function renderCss(name, selector) {
   lines.push(`--target-min: ${b.target.min}px;`);
   lines.push(`--scrim: ${b.scrim};`);
   lines.push(`--budget-response: ${b.budget.response}ms;`);
+  if (b.print) lines.push(...printLines(b.print));
   const block = (sel, ls, pad) => `${pad}${sel} {\n${ls.map((l) => `${pad}  ${l}`).join("\n")}\n${pad}}\n`;
   // Reduced motion is the tokens' job, so no component has to remember it.
   const still = Object.keys(b.motion).map((k) => `--motion-${k}: 0ms;`);
